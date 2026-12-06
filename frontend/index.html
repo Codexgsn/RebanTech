@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>RebanTech</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <h1>
+          RebanTech <small class="sub">Registro de Caprinos e Ovinos</small>
+        </h1>
+        <nav>
+          <a href="#registro" id="n-registro">Registro</a
+          ><a href="#informacoes" id="n-informacoes">Informações</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section id="v-registro">
+        <div class="card">
+          <h2>Cadastrar animal</h2>
+          <div class="grid">
+            <div>
+              <label for="nome">Nome</label
+              ><input id="nome" maxlength="40" placeholder="Ex.: Mimosa" />
+            </div>
+            <div>
+              <label for="ident">Identificador (brinco, tatuagem…)</label
+              ><input id="ident" maxlength="30" placeholder="Ex.: BR-0123" />
+            </div>
+            <div>
+              <label for="tipo">Tipo de animal</label
+              ><select id="tipo">
+                <option>Caprino</option>
+                <option>Ovino</option>
+              </select>
+            </div>
+            <div>
+              <label for="sexo">Sexo</label
+              ><select id="sexo">
+                <option>Fêmea</option>
+                <option>Macho</option>
+              </select>
+            </div>
+            <div>
+              <label for="nasc">Data de nascimento (opcional)</label
+              ><input id="nasc" type="date" />
+            </div>
+          </div>
+          <p style="margin: 14px 0 0">
+            <button id="add">Adicionar animal</button>
+          </p>
+          <div class="msg" id="msg" role="status"></div>
+        </div>
+
+        <div class="card">
+          <h2>Animais registrados</h2>
+          <div class="stats" id="stats"></div>
+          <div class="tools">
+            <input id="busca" placeholder="Buscar por nome ou identificador" />
+            <select id="filtro">
+              <option value="">Todos</option>
+              <option>Caprino</option>
+              <option>Ovino</option>
+            </select>
+          </div>
+          <div class="tw">
+            <table>
+              <thead>
+                <tr>
+                  <th>Nome</th>
+                  <th>Identificador</th>
+                  <th>Tipo</th>
+                  <th>Sexo</th>
+                  <th>Nascimento</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="lista"></tbody>
+            </table>
+          </div>
+          <div class="empty hide" id="vazio">Nenhum animal encontrado.</div>
+        </div>
+      </section>
+
+      <section id="v-informacoes" class="hide">
+        <div class="card">
+          <h2>O que é cada um?</h2>
+          <div class="two">
+            <div>
+              <h3>Caprinos (cabras)</h3>
+              <ul>
+                <li>
+                  Fêmea adulta: cabra · macho adulto: bode · filhote: cabrito
+                </li>
+                <li>
+                  Muito ágeis e curiosos; gostam de ramas, arbustos e folhas
+                  (comem “de cima”)
+                </li>
+                <li>Gestação em torno de 150 dias</li>
+                <li>Criados para leite, carne e pele</li>
+              </ul>
+            </div>
+            <div>
+              <h3>Ovinos (ovelhas)</h3>
+              <ul>
+                <li>
+                  Fêmea adulta: ovelha · macho adulto: carneiro · filhote:
+                  cordeiro
+                </li>
+                <li>
+                  Pastejam capim rente ao solo e tendem a andar em rebanho
+                </li>
+                <li>Gestação em torno de 147 a 150 dias</li>
+                <li>Criados para carne, lã, pele e, em menor escala, leite</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Cuidados importantes</h2>
+          <h3>Sanidade</h3>
+          <ul>
+            <li>
+              Verminose é um dos maiores problemas. Use o método FAMACHA (cor da
+              mucosa do olho) e exames de fezes para decidir quando vermifugar,
+              evitando uso excessivo que causa resistência.
+            </li>
+            <li>
+              Siga o calendário de vacinação indicado por veterinário
+              (clostridioses, por exemplo) e a exigência da sua região.
+            </li>
+            <li>
+              Faça o casqueamento (corte dos cascos) periodicamente e observe
+              mancos.
+            </li>
+            <li>
+              Separe e observe animais novos (quarentena) antes de juntar ao
+              rebanho.
+            </li>
+          </ul>
+          <h3>Alimentação e água</h3>
+          <ul>
+            <li>Água limpa e fresca à vontade, sempre.</li>
+            <li>
+              Sal mineral próprio para a espécie. Atenção: ovinos são muito
+              sensíveis ao cobre, e sal para outras espécies pode intoxicá-los.
+            </li>
+            <li>
+              Mudanças de alimentação devem ser graduais, para evitar problemas
+              digestivos.
+            </li>
+            <li>
+              Pastos e capineiras de qualidade e reserva de volumoso para a
+              seca.
+            </li>
+          </ul>
+          <h3>Instalações</h3>
+          <ul>
+            <li>
+              Local seco, ventilado, com sombra e protegido de chuva forte e
+              predadores.
+            </li>
+            <li>
+              Cabras tendem a pular cercas, então reforce a altura e a firmeza.
+            </li>
+            <li>Higiene frequente do aprisco reduz doenças e parasitas.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h2>Manejo e registro</h2>
+          <ul>
+            <li>
+              <b>Identificação:</b> use brinco, tatuagem ou outro método e nunca
+              repita o código no mesmo rebanho. Este site avisa se o
+              identificador já existe.
+            </li>
+            <li>
+              <b>Anote:</b> data de nascimento, pais, pesagens, vacinas,
+              vermifugações, coberturas e partos. Esses dados ajudam a escolher
+              reprodutores e a controlar a produtividade.
+            </li>
+            <li>
+              <b>Reprodução:</b> evite consanguinidade (cruzar parentes
+              próximos) e separe machos das fêmeas fora da estação de monta, se
+              quiser controlar as parições.
+            </li>
+            <li>
+              <b>Transporte e venda:</b> costuma exigir documentos sanitários,
+              como a GTA (Guia de Trânsito Animal). Consulte o órgão de defesa
+              agropecuária do seu estado.
+            </li>
+          </ul>
+          <div class="note">
+            ⚠️ Estas informações são gerais e servem como guia. Para
+            diagnóstico, medicação e calendário sanitário, consulte um
+            médico-veterinário ou técnico da assistência rural.
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
