@@ -10,7 +10,7 @@ function abrirDoencas() {
   listarDoencas();
 }
 
-function adicionarDoenca() {
+async function adicionarDoenca() {
   if (!usuario) return;
 
   const animal = animalSelecionado('doe-animal');
@@ -92,25 +92,22 @@ function adicionarDoenca() {
     );
   }
 
-  doencas.unshift(doenca);
+    try {
+    const res = await api('/api/doencas', 'POST', doenca);
+    doenca.id = res.id;
+    doencas.unshift(doenca);
 
-  salvarDoencas();
-  listarDoencas();
-
-  aviso($('doe-msg'), 'Doença registrada com sucesso.');
-
-  limparCampos([
-    'doe-nome',
-    'doe-data',
-    'doe-sintomas',
-    'doe-diagnostico',
-    'doe-recuperacao',
-    'doe-tratamento',
-    'doe-responsavel'
-  ]);
-
-  $('doe-gravidade').value = 'Não avaliada';
-  $('doe-situacao').value = 'Em observação';
+    listarDoencas();
+    aviso($('doe-msg'), 'Doença registrada com sucesso.');
+    limparCampos([
+      'doe-nome', 'doe-data', 'doe-sintomas', 'doe-diagnostico',
+      'doe-recuperacao', 'doe-tratamento', 'doe-responsavel'
+    ]);
+    $('doe-gravidade').value = 'Não avaliada';
+    $('doe-situacao').value = 'Em observação';
+  } catch (e) {
+    aviso($('doe-msg'), e.message, true);
+  }
 }
 
 function criarSituacao(texto) {
@@ -164,18 +161,18 @@ function listarDoencas() {
   );
 }
 
-function removerDoenca(evento) {
+async function removerDoenca(evento) {
   if (!usuario) return;
 
   const id = confirmarRemocao(evento);
-
   if (id === null) return;
 
-  doencas = doencas.filter(
-    (d) => String(d.id) !== id
-  );
-
-  salvarDoencas();
-  listarDoencas();
+  try {
+    await api(`/api/doencas?id=${id}&usuarioId=${usuarioId}`, 'DELETE');
+    doencas = doencas.filter((d) => String(d.id) !== id);
+    listarDoencas();
+  } catch (e) {
+    aviso($('doe-msg'), e.message, true);
+  }
 }
 

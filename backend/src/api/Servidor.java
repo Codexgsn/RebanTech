@@ -29,7 +29,9 @@ public class Servidor {
     private static final PesagemDAO pesagemDao = new PesagemDAO();
 
     public static void main(String[] args) throws IOException {
-        HttpServer server = HttpServer.create(new InetSocketAddress(8080), 0);
+        String portaEnv = System.getenv("PORT");
+        int porta = (portaEnv != null && !portaEnv.isBlank()) ? Integer.parseInt(portaEnv) : 8080;
+        HttpServer server = HttpServer.create(new InetSocketAddress(porta), 0);
 
         // --- Rotas de autenticação ---
         server.createContext("/api/cadastro", ex -> tratar(ex, () -> {

@@ -41,50 +41,52 @@ function dataFutura(data) {
 // ---------- Armazenamento ----------
 
 let usuario = ler('sessao', null);
+let usuarioId = ler('sessaoId', null);
 
-let animais = usuario
-  ? ler('animais:' + usuario, [])
-  : [];
+if (!usuario || !usuarioId) {
+  usuario = null;
+  usuarioId = null;
+}
 
-let vacinas = usuario
-  ? ler('vacinas:' + usuario, [])
-  : [];
-
-let doencas = usuario
-  ? ler('doencas:' + usuario, [])
-  : [];
-
-let medicamentos = usuario
-  ? ler('medicamentos:' + usuario, [])
-  : [];
-
-let consultas = usuario
-  ? ler('consultas:' + usuario, [])
-  : [];
-
-let pesos = usuario
-  ? ler('pesos:' + usuario, [])
-  : [];
+let animais = [];
+let vacinas = [];
+let doencas = [];
+let medicamentos = [];
+let consultas = [];
+let pesos = [];
 
 let modo = 'entrar';
 
-const salvarAnimais = () =>
-  salvar('animais:' + usuario, animais);
+// Envia pedidos para a API Java e devolve a resposta em JSON
+async function api(caminho, metodo = 'GET', corpo = null) {
+  const opcoes = { method: metodo, headers: {} };
 
-const salvarVacinas = () =>
-  salvar('vacinas:' + usuario, vacinas);
+  if (corpo !== null) {
+    opcoes.headers['Content-Type'] = 'application/json';
+    opcoes.body = JSON.stringify(corpo);
+  }
 
-const salvarDoencas = () =>
-  salvar('doencas:' + usuario, doencas);
+  const resposta = await fetch(caminho, opcoes);
+  const dados = await resposta.json().catch(() => ({}));
 
-const salvarMedicamentos = () =>
-  salvar('medicamentos:' + usuario, medicamentos);
+  if (!resposta.ok) {
+    throw new Error(dados.erro || 'Erro ao comunicar com o servidor.');
+  }
 
-const salvarConsultas = () =>
-  salvar('consultas:' + usuario, consultas);
+  return dados;
+}
 
-const salvarPesos = () =>
-  salvar('pesos:' + usuario, pesos);
+// Busca todas as 6 listas do usuário direto no PostgreSQL (via Java)
+async function carregarDadosDoBanco() {
+  if (!usuarioId) return;
+  const dados = await api('/api/dados?usuarioId=' + usuarioId);
+  animais = dados.animais || [];
+  vacinas = dados.vacinas || [];
+  doencas = dados.doencas || [];
+  medicamentos = dados.medicamentos || [];
+  consultas = dados.consultas || [];
+  pesos = dados.pesos || [];
+}
 
 // ---------- Controle dos gráficos ----------
 

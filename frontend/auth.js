@@ -109,19 +109,15 @@ function forcaSenha() {
     : 'Use pelo menos 6 caracteres.';
 }
 
-function enviarAuth() {
+async function enviarAuth() {
   const nome = valor('usuario').toLowerCase();
   const senha = $('senha').value;
-
-  const usuarios = ler('usuarios', []);
-
-  const conta = usuarios.find((u) => u.nome === nome);
 
   let erro = '';
 
   if (modo === 'entrar') {
-    if (!conta || conta.senha !== senha) {
-      erro = 'Usuário ou senha incorretos.';
+    if (!nome || !senha) {
+      erro = 'Preencha usuário e senha.';
     }
   } else if (!/^[a-z][a-z0-9_]{2,19}$/.test(nome)) {
     erro = 'Usuário: 3 a 20 caracteres, começando com letra.';
@@ -129,32 +125,29 @@ function enviarAuth() {
     erro = 'A senha precisa ter pelo menos 6 caracteres.';
   } else if (senha !== $('senha2').value) {
     erro = 'As senhas não conferem.';
-  } else if (conta) {
-    erro = 'Esse usuário já existe.';
   }
 
   if (erro) {
     return aviso($('auth-msg'), erro, true);
   }
 
-  if (modo === 'criar') {
-    salvar('usuarios', [...usuarios, { nome, senha }]);
+  try {
+    const rota = modo === 'criar' ? '/api/cadastro' : '/api/login';
+    const conta = await api(rota, 'POST', { nome, senha });
+    await entrar(conta.nome, conta.id);
+  } catch (e) {
+    aviso($('auth-msg'), e.message, true);
   }
-
-  entrar(nome);
 }
 
-function entrar(nome) {
+async function entrar(nome, id) {
   usuario = nome;
+  usuarioId = id;
 
   salvar('sessao', nome);
+  salvar('sessaoId', id);
 
-  animais = ler('animais:' + nome, []);
-  vacinas = ler('vacinas:' + nome, []);
-  doencas = ler('doencas:' + nome, []);
-  medicamentos = ler('medicamentos:' + nome, []);
-  consultas = ler('consultas:' + nome, []);
-  pesos = ler('pesos:' + nome, []);
+  await carregarDadosDoBanco();
 
   limparCampos(['usuario', 'senha', 'senha2']);
 
@@ -170,4 +163,3 @@ function entrar(nome) {
   mostrarTela();
   listar();
 }
-

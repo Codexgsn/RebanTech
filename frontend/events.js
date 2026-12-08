@@ -33,8 +33,10 @@ $('auth-ok').onclick = enviarAuth;
 
 $('sair').onclick = () => {
   localStorage.removeItem('sessao');
+  localStorage.removeItem('sessaoId');
 
   usuario = null;
+  usuarioId = null;
 
   animais = [];
   vacinas = [];
@@ -195,10 +197,23 @@ window.matchMedia('(prefers-color-scheme: dark)')
 
 window.onhashchange = mostrarTela;
 
-if (usuario && !location.hash) {
-  location.hash = '#dashboard';
+if (usuario && usuarioId) {
+  if (!location.hash) {
+    location.hash = '#dashboard';
+  }
+  carregarDadosDoBanco()
+    .then(() => {
+      mostrarTela();
+      listar();
+    })
+    .catch(() => {
+      localStorage.removeItem('sessao');
+      localStorage.removeItem('sessaoId');
+      usuario = null;
+      usuarioId = null;
+      mostrarTela();
+    });
+} else {
+  mostrarTela();
+  listar();
 }
-
-mostrarTela();
-
-listar();

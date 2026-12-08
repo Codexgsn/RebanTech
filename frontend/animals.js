@@ -162,11 +162,10 @@ function listar() {
   ]);
 }
 
-function adicionarAnimal() {
+async function adicionarAnimal() {
   if (!usuario) return;
 
   const animal = {
-    id: Date.now(),
     nome: valor('nome'),
     ident: valor('ident'),
     tipo: valor('tipo'),
@@ -192,29 +191,34 @@ function adicionarAnimal() {
     return aviso($('msg'), erro, true);
   }
 
-  animais.unshift(animal);
+  try {
+    const res = await api('/api/animais', 'POST', { usuarioId, ...animal });
+    animal.id = res.id;
+    animais.unshift(animal);
 
-  salvarAnimais();
-  listar();
-
-  aviso($('msg'), `Animal "${animal.nome}" adicionado.`);
-
-  limparCampos(['nome', 'ident', 'nasc']);
+    listar();
+    aviso($('msg'), `Animal "${animal.nome}" adicionado.`);
+    limparCampos(['nome', 'ident', 'nasc']);
+  } catch (e) {
+    aviso($('msg'), e.message, true);
+  }
 }
 
-function removerAnimal(evento) {
+async function removerAnimal(evento) {
   if (!usuario) return;
 
   const id = confirmarRemocao(evento);
 
   if (id === null) return;
 
-  animais = animais.filter(
-    (a) => String(a.id) !== id
-  );
-
-  salvarAnimais();
-  listar();
+  try {
+    await api(`/api/animais?id=${id}&usuarioId=${usuarioId}`, 'DELETE');
+    // Recarrega do banco porque ON DELETE CASCADE também apaga vacinas/pesos desse animal
+    await carregarDadosDoBanco();
+    listar();
+  } catch (e) {
+    aviso($('msg'), e.message, true);
+  }
 }
 
 // ---------- Controle dos painéis de saúde ----------

@@ -10,7 +10,7 @@ function abrirMedicamentos() {
   listarMedicamentos();
 }
 
-function adicionarMedicamento() {
+async function adicionarMedicamento() {
   if (!usuario) return;
 
   const animal = animalSelecionado('med-animal');
@@ -98,17 +98,17 @@ function adicionarMedicamento() {
     );
   }
 
-  medicamentos.unshift(medicamento);
+    try {
+    const res = await api('/api/medicamentos', 'POST', medicamento);
+    medicamento.id = res.id;
+    medicamentos.unshift(medicamento);
 
-  salvarMedicamentos();
-  listarMedicamentos();
-
-  aviso(
-    $('med-msg'),
-    'Medicamento registrado com sucesso.'
-  );
-
-  limparFormularioMedicamento();
+    listarMedicamentos();
+    aviso($('med-msg'), 'Medicamento registrado com sucesso.');
+    limparFormularioMedicamento();
+  } catch (e) {
+    aviso($('med-msg'), e.message, true);
+  }
 }
 
 function limparFormularioMedicamento() {
@@ -222,18 +222,18 @@ function listarMedicamentos() {
   );
 }
 
-function removerMedicamento(evento) {
+async function removerMedicamento(evento) {
   if (!usuario) return;
 
   const id = confirmarRemocao(evento);
-
   if (id === null) return;
 
-  medicamentos = medicamentos.filter(
-    (m) => String(m.id) !== id
-  );
-
-  salvarMedicamentos();
-  listarMedicamentos();
+  try {
+    await api(`/api/medicamentos?id=${id}&usuarioId=${usuarioId}`, 'DELETE');
+    medicamentos = medicamentos.filter((m) => String(m.id) !== id);
+    listarMedicamentos();
+  } catch (e) {
+    aviso($('med-msg'), e.message, true);
+  }
 }
 

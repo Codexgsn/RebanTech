@@ -10,7 +10,7 @@ function abrirVacinas() {
   listarVacinas();
 }
 
-function adicionarVacina() {
+async function adicionarVacina() {
   if (!usuario) return;
 
   const animal = animalSelecionado('vac-animal');
@@ -57,22 +57,20 @@ function adicionarVacina() {
     );
   }
 
-  vacinas.unshift(vacina);
+  try {
+    const res = await api('/api/vacinas', 'POST', vacina);
+    vacina.id = res.id;
+    vacinas.unshift(vacina);
 
-  salvarVacinas();
-  listarVacinas();
-
-  aviso($('vac-msg'), 'Vacinação registrada com sucesso.');
-
-  limparCampos([
-    'vac-nome',
-    'vac-data',
-    'vac-dose',
-    'vac-lote',
-    'vac-proxima',
-    'vac-responsavel',
-    'vac-obs'
-  ]);
+    listarVacinas();
+    aviso($('vac-msg'), 'Vacinação registrada com sucesso.');
+    limparCampos([
+      'vac-nome', 'vac-data', 'vac-dose', 'vac-lote',
+      'vac-proxima', 'vac-responsavel', 'vac-obs'
+    ]);
+  } catch (e) {
+    aviso($('vac-msg'), e.message, true);
+  }
 }
 
 function listarVacinas() {
@@ -101,18 +99,18 @@ function listarVacinas() {
   );
 }
 
-function removerVacina(evento) {
+async function removerVacina(evento) {
   if (!usuario) return;
 
   const id = confirmarRemocao(evento);
-
   if (id === null) return;
 
-  vacinas = vacinas.filter(
-    (v) => String(v.id) !== id
-  );
-
-  salvarVacinas();
-  listarVacinas();
+  try {
+    await api(`/api/vacinas?id=${id}&usuarioId=${usuarioId}`, 'DELETE');
+    vacinas = vacinas.filter((v) => String(v.id) !== id);
+    listarVacinas();
+  } catch (e) {
+    aviso($('vac-msg'), e.message, true);
+  }
 }
 

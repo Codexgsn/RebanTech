@@ -16,7 +16,7 @@ function abrirPeso() {
   listarPesos();
 }
 
-function adicionarPeso() {
+async function adicionarPeso() {
   if (!usuario) return;
 
   const animal = animalSelecionado('peso-animal');
@@ -73,34 +73,35 @@ function adicionarPeso() {
     );
   }
 
-  pesos.unshift(registro);
+    try {
+    const res = await api('/api/pesos', 'POST', registro);
+    registro.id = res.id;
+    pesos.unshift(registro);
 
-  salvarPesos();
+    // Mostrar logo a evolução do animal que acabou de ser pesado.
+    $('peso-ver').value = String(animal.id);
 
-  // Mostrar logo a evolução do animal que acabou de ser pesado.
-
-  $('peso-ver').value = String(animal.id);
-
-  listarPesos();
-
-  aviso($('peso-msg'), 'Pesagem registrada com sucesso.');
-
-  limparCampos(['peso-data', 'peso-valor', 'peso-obs']);
+    listarPesos();
+    aviso($('peso-msg'), 'Pesagem registrada com sucesso.');
+    limparCampos(['peso-data', 'peso-valor', 'peso-obs']);
+  } catch (e) {
+    aviso($('peso-msg'), e.message, true);
+  }
 }
 
-function removerPeso(evento) {
+async function removerPeso(evento) {
   if (!usuario) return;
 
   const id = confirmarRemocao(evento);
-
   if (id === null) return;
 
-  pesos = pesos.filter(
-    (p) => String(p.id) !== id
-  );
-
-  salvarPesos();
-  listarPesos();
+  try {
+    await api(`/api/pesos?id=${id}&usuarioId=${usuarioId}`, 'DELETE');
+    pesos = pesos.filter((p) => String(p.id) !== id);
+    listarPesos();
+  } catch (e) {
+    aviso($('peso-msg'), e.message, true);
+  }
 }
 
 // ---------- Formatação ----------

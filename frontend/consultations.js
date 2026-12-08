@@ -10,7 +10,7 @@ function abrirConsultas() {
   listarConsultas();
 }
 
-function adicionarConsulta() {
+async function adicionarConsulta() {
   if (!usuario) return;
 
   const animal = animalSelecionado('con-animal');
@@ -100,17 +100,17 @@ function adicionarConsulta() {
     );
   }
 
-  consultas.unshift(consulta);
+    try {
+    const res = await api('/api/consultas', 'POST', consulta);
+    consulta.id = res.id;
+    consultas.unshift(consulta);
 
-  salvarConsultas();
-  listarConsultas();
-
-  aviso(
-    $('con-msg'),
-    'Consulta veterinária registrada com sucesso.'
-  );
-
-  limparFormularioConsulta();
+    listarConsultas();
+    aviso($('con-msg'), 'Consulta veterinária registrada com sucesso.');
+    limparFormularioConsulta();
+  } catch (e) {
+    aviso($('con-msg'), e.message, true);
+  }
 }
 
 function limparFormularioConsulta() {
@@ -159,18 +159,18 @@ function listarConsultas() {
   );
 }
 
-function removerConsulta(evento) {
+async function removerConsulta(evento) {
   if (!usuario) return;
 
   const id = confirmarRemocao(evento);
-
   if (id === null) return;
 
-  consultas = consultas.filter(
-    (c) => String(c.id) !== id
-  );
-
-  salvarConsultas();
-  listarConsultas();
+  try {
+    await api(`/api/consultas?id=${id}&usuarioId=${usuarioId}`, 'DELETE');
+    consultas = consultas.filter((c) => String(c.id) !== id);
+    listarConsultas();
+  } catch (e) {
+    aviso($('con-msg'), e.message, true);
+  }
 }
 
