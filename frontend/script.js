@@ -17,10 +17,13 @@ const salvarAnimais = () => salvar('animais:' + usuario, animais);
 // ---------- Telas ----------
 function mostrarTela() {
   const info = location.hash === '#informacoes';
+  const dashboard = location.hash === '#dashboard';
   $('v-informacoes').classList.toggle('hide', !info);
-  $('v-registro').classList.toggle('hide', info || !usuario);
+  $('v-dashboard').classList.toggle('hide', !dashboard || !usuario);
+  $('v-registro').classList.toggle('hide', info || dashboard || !usuario);
   $('v-auth').classList.toggle('hide', info || Boolean(usuario));
-  $('n-registro').classList.toggle('on', !info);
+  $('n-registro').classList.toggle('on', !info && !dashboard);
+  $('n-dashboard').classList.toggle('on', dashboard);
   $('n-informacoes').classList.toggle('on', info);
   $('userbox').classList.toggle('hide', !usuario);
   $('ola').textContent = 'Olá, ' + usuario;
@@ -196,6 +199,7 @@ $('sair').onclick = () => {
   localStorage.removeItem('sessao');
   usuario = null;
   animais = [];
+  location.hash = '#registro';
   mostrarTela();
   listar();
 };

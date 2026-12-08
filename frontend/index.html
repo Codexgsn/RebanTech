@@ -21,8 +21,9 @@
           </div>
         </div>
         <nav>
-          <a href="#registro" id="n-registro">Registro</a
-          ><a href="#informacoes" id="n-informacoes">Informações</a>
+          <a href="#registro" id="n-registro">Registro</a>
+          <a href="#dashboard" id="n-dashboard">Dashboard</a>
+          <a href="#informacoes" id="n-informacoes">Informações</a>
         </nav>
       </div>
     </header>
@@ -181,20 +182,25 @@
           </p>
           <div class="msg" id="msg" role="status"></div>
         </div>
+      </section>
 
+      <section id="v-dashboard" class="hide">
         <div class="card">
           <h2>Animais registrados</h2>
+
           <div class="stats" id="stats"></div>
-          <div class="tools">
-            <input id="busca" placeholder="Buscar por nome ou identificador" />
-            <select id="filtro">
-              <option value="">Todos</option>
-              <option>Caprino</option>
-              <option>Ovino</option>
-            </select>
-          </div>
-          <div class="tw">
-            <table>
+
+            <div class="tools">
+              <input id="busca" placeholder="Buscar por nome ou identificador" />
+                  <select id="filtro">
+                  <option value="">Todos</option>
+                  <option>Caprino</option>
+                  <option>Ovino</option>
+                </select>
+            </div>
+
+    <div class="tw">
+          <table>
               <thead>
                 <tr>
                   <th>Nome</th>
@@ -205,10 +211,13 @@
                   <th></th>
                 </tr>
               </thead>
-              <tbody id="lista"></tbody>
-            </table>
-          </div>
-          <div class="empty hide" id="vazio">Nenhum animal encontrado.</div>
+            <tbody id="lista"></tbody>
+          </table>
+        </div>
+
+          <div class="empty hide" id="vazio">
+            Nenhum animal encontrado.
+           </div>
         </div>
       </section>
 
