@@ -1,7 +1,6 @@
 .env
 *.class
-lib/
 *.jar
-
+lib/
 out/
 .idea/

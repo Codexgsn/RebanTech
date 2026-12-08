@@ -1,24 +1,23 @@
 package app;
-import db.Conexao;
 
-import java.sql.Connection;
-import java.sql.ResultSet;
-import java.sql.Statement;
+import dao.AnimalDAO;
+import dao.UsuarioDAO;
 
 public class TesteConexao {
 
     public static void main(String[] args) {
-        String sql = "SELECT version(), current_database()";
+        try {
+            UsuarioDAO usuarioDao = new UsuarioDAO();
+            AnimalDAO animalDao = new AnimalDAO();
 
-        try (Connection conn = Conexao.conectar();
-             Statement st = conn.createStatement();
-             ResultSet rs = st.executeQuery(sql)) {
-
-            if (rs.next()) {
-                System.out.println("Conectado ao Neon DB com sucesso!");
-                System.out.println("Banco atual: " + rs.getString(2));
-                System.out.println("Versão: " + rs.getString(1));
+            int userId = usuarioDao.entrar("gustavo2", "123456");
+            if (userId == -1) {
+                userId = usuarioDao.cadastrar("gustavo2", "123456");
             }
+
+            int animalId = animalDao.cadastrar(userId, "Mimosa", "BR-001", "Caprino", "Fêmea", "2024-03-15");
+            System.out.println("Animal salvo ID: " + animalId);
+            System.out.println("Lista: " + animalDao.listar(userId));
 
         } catch (Exception e) {
             System.out.println("Falha na conexão: " + e.getMessage());
