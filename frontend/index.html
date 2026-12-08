@@ -12,9 +12,14 @@
   <body>
     <header>
       <div class="wrap">
-        <h1>
-          RebanTech <small class="sub">Registro de Caprinos e Ovinos</small>
-        </h1>
+        <div class="top">
+          <h1>
+            RebanTech <small class="sub">Registro de Caprinos e Ovinos</small>
+          </h1>
+          <div class="userbox hide" id="userbox">
+            <span id="ola"></span><button id="sair">Sair</button>
+          </div>
+        </div>
         <nav>
           <a href="#registro" id="n-registro">Registro</a
           ><a href="#informacoes" id="n-informacoes">Informações</a>
@@ -23,7 +28,124 @@
     </header>
 
     <main>
-      <section id="v-registro">
+      <section id="v-auth" class="hide">
+        <div class="auth-shell">
+          <div class="auth-panel">
+            <h2 id="auth-titulo">Bem-vindo de volta</h2>
+            <p class="auth-sub" id="auth-sub">
+              Entre para acessar o seu rebanho.
+            </p>
+            <div class="tabs" role="tablist">
+              <button type="button" id="t-entrar" class="tab on" role="tab">
+                Entrar
+              </button>
+              <button type="button" id="t-criar" class="tab" role="tab">
+                Criar conta
+              </button>
+            </div>
+            <div class="field">
+              <label for="usuario">Usuário</label>
+              <div class="inp">
+                <svg
+                  viewBox="0 0 24 24"
+                  width="18"
+                  height="18"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <circle cx="12" cy="8" r="4" />
+                  <path d="M4 21c0-4 4-6 8-6s8 2 8 6" /></svg
+                ><input
+                  id="usuario"
+                  maxlength="20"
+                  autocomplete="username"
+                  autocapitalize="none"
+                  placeholder="seu_usuario"
+                />
+              </div>
+              <small class="dica hide" id="dica"
+                >3 a 20 caracteres, começando com letra. Pode usar letras,
+                números e _.</small
+              >
+            </div>
+            <div class="field">
+              <label for="senha">Senha</label>
+              <div class="inp">
+                <svg
+                  viewBox="0 0 24 24"
+                  width="18"
+                  height="18"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <rect x="5" y="11" width="14" height="10" rx="2" />
+                  <path d="M8 11V8a4 4 0 0 1 8 0v3" /></svg
+                ><input
+                  id="senha"
+                  type="password"
+                  autocomplete="current-password"
+                  placeholder="Sua senha"
+                /><button
+                  type="button"
+                  id="ver"
+                  class="eye"
+                  aria-label="Mostrar senha"
+                >
+                  Mostrar
+                </button>
+              </div>
+              <div id="forca" class="hide">
+                <div class="bar"><i id="forca-i" class="n0"></i></div>
+                <small id="forca-t" class="dica"
+                  >Use pelo menos 6 caracteres.</small
+                >
+              </div>
+            </div>
+            <div class="field hide" id="conf-box">
+              <label for="senha2">Confirmar senha</label>
+              <div class="inp">
+                <svg
+                  viewBox="0 0 24 24"
+                  width="18"
+                  height="18"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <rect x="5" y="11" width="14" height="10" rx="2" />
+                  <path d="M8 11V8a4 4 0 0 1 8 0v3" /></svg
+                ><input
+                  id="senha2"
+                  type="password"
+                  autocomplete="new-password"
+                  placeholder="Repita a senha"
+                />
+              </div>
+            </div>
+            <button type="button" id="auth-ok" class="btn-full">Entrar</button>
+            <div class="msg" id="auth-msg" role="status"></div>
+            <p class="auth-foot">
+              <span id="auth-troca-txt">Ainda não tem conta? </span
+              ><button type="button" class="linklike" id="troca">
+                Criar conta
+              </button>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="v-registro" class="hide">
         <div class="card">
           <h2>Cadastrar animal</h2>
           <div class="grid">
