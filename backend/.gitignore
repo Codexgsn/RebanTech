@@ -1,4 +1,4 @@
 .env
 *.class
-.jar
+lib/
 out/
