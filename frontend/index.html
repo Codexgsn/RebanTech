@@ -26,8 +26,8 @@
       </div>
 
       <nav>
-        <a href="#registro" id="n-registro">Registro</a>
         <a href="#dashboard" id="n-dashboard">Dashboard</a>
+        <a href="#registro" id="n-registro">Registro</a>
         <a href="#saude" id="n-saude">Saúde Animal</a>
         <a href="#relatorios" id="n-relatorios">Relatórios</a>
         <a href="#informacoes" id="n-informacoes">Informações</a>
@@ -285,6 +285,11 @@
           <button class="saude-card" id="btn-consultas">
             <h3>Consultas veterinárias</h3>
             <p>Registrar atendimentos</p>
+          </button>
+
+          <button class="saude-card saude-card-largo" id="btn-peso">
+            <h3>Controle de peso</h3>
+            <p>Registrar pesagens e acompanhar o ganho de peso</p>
           </button>
 
           <button class="saude-card historico" id="btn-historico">
@@ -766,6 +771,105 @@
 
       </div>
 
+      <!-- ==================== CONTROLE DE PESO ==================== -->
+
+      <div id="painel-peso" class="hide">
+
+        <div class="card">
+
+          <h2>Registrar pesagem</h2>
+
+          <div class="grid">
+
+            <div>
+              <label for="peso-animal">Animal</label>
+              <select id="peso-animal"></select>
+            </div>
+
+            <div>
+              <label for="peso-data">Data da pesagem</label>
+              <input id="peso-data" type="date" />
+            </div>
+
+            <div>
+              <label for="peso-valor">Peso (kg)</label>
+              <input id="peso-valor" type="number" min="0.01" max="500"
+                step="0.01" placeholder="Ex.: 32,50" />
+            </div>
+
+            <div>
+              <label for="peso-obs">Observações (opcional)</label>
+              <input id="peso-obs" maxlength="120"
+                placeholder="Ex.: pesado em jejum" />
+            </div>
+
+          </div>
+
+          <p>
+            <button id="add-peso">Registrar pesagem</button>
+          </p>
+
+          <div class="msg" id="peso-msg" role="status"></div>
+
+        </div>
+
+        <div class="card">
+
+          <h2>Evolução do peso</h2>
+
+          <p class="saude-sub">
+            Selecione um animal para ver o gráfico e o ganho de peso.
+          </p>
+
+          <div class="grid">
+            <div>
+              <label for="peso-ver">Animal</label>
+              <select id="peso-ver"></select>
+            </div>
+          </div>
+
+          <div class="stats" id="peso-stats"></div>
+
+          <div class="grafico-area hide" id="peso-area">
+            <canvas id="grafico-peso"
+              role="img" aria-label="Evolução do peso do animal"></canvas>
+          </div>
+
+          <div class="empty" id="peso-grafico-vazio">
+            Selecione um animal para ver a evolução do peso.
+          </div>
+
+        </div>
+
+        <div class="card">
+
+          <h2>Pesagens registradas</h2>
+
+          <div class="tw">
+            <table>
+              <thead>
+                <tr>
+                  <th>Animal</th>
+                  <th>Data</th>
+                  <th>Peso (kg)</th>
+                  <th>Variação (kg)</th>
+                  <th>Ganho diário</th>
+                  <th></th>
+                </tr>
+              </thead>
+
+              <tbody id="lista-pesos"></tbody>
+            </table>
+          </div>
+
+          <div class="empty hide" id="peso-vazio">
+            Nenhuma pesagem registrada.
+          </div>
+
+        </div>
+
+      </div>
+
       <!-- ==================== HISTÓRICO ==================== -->
 
       <div id="painel-historico" class="hide">
@@ -794,6 +898,7 @@
                 <option value="doenca">Doenças</option>
                 <option value="medicamento">Medicamentos</option>
                 <option value="consulta">Consultas veterinárias</option>
+                <option value="peso">Pesagens</option>
               </select>
             </div>
 
@@ -1190,6 +1295,19 @@
   <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0"></script>
 
   <script src="script.js"></script>
+  <script src="auth.js"></script>
+  <script src="animals.js"></script>
+  <script src="vaccines.js"></script>
+  <script src="diseases.js"></script>
+  <script src="medications.js"></script>
+  <script src="consultations.js"></script>
+  <script src="weight.js"></script>
+  <script src="health-history.js"></script>
+  <script src="reports-data.js"></script>
+  <script src="reports-chart-base.js"></script>
+  <script src="reports-charts.js"></script>
+  <script src="reports-ui.js"></script>
+  <script src="events.js"></script>
 
 </body>
 </html>

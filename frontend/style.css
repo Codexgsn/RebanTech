@@ -539,7 +539,8 @@ ul {
   transform: translateY(-3px);
 }
 
-.historico {
+.historico,
+.saude-card-largo {
   grid-column: 1 / -1;
 }
 
@@ -653,6 +654,20 @@ ul {
 
 .hist-consulta {
   border-left-color: #9333ea;
+}
+
+.hist-peso {
+  border-left-color: #d88a45;
+}
+
+/* ---------- Controle de peso ---------- */
+
+#grafico-peso {
+  max-width: 100%;
+}
+
+#peso-area {
+  margin-top: 6px;
 }
 
 /* ==========================================================
