@@ -8,10 +8,13 @@
   --line: #e2ddd0;
   --danger: #a63a2b;
   --chip: #e8efdf;
+
   box-sizing: border-box;
+
   padding-top: env(safe-area-inset-top, 0px);
   padding-bottom: env(safe-area-inset-bottom, 0px);
 }
+
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bg: #1c1d19;
@@ -25,6 +28,7 @@
     --chip: #33402d;
   }
 }
+
 :root[data-theme="dark"] {
   --bg: #1c1d19;
   --card: #272822;
@@ -36,41 +40,54 @@
   --danger: #e0806f;
   --chip: #33402d;
 }
+
 html {
   scroll-padding-top: env(safe-area-inset-top, 0px);
 }
+
 * {
   box-sizing: border-box;
 }
+
 body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
+
   font-family:
     system-ui,
     -apple-system,
     "Segoe UI",
     Roboto,
     sans-serif;
+
   line-height: 1.5;
 }
+
+/* ---------- Cabeçalho ---------- */
+
 header {
   background: var(--accent);
   color: var(--accent-t);
   padding: 18px 16px 0;
 }
+
 .wrap {
   max-width: 860px;
   margin: 0 auto;
 }
+
 h1 {
   margin: 0 0 12px;
   font-size: 1.4rem;
 }
+
 nav {
   display: flex;
   gap: 4px;
+  flex-wrap: wrap;
 }
+
 nav a {
   padding: 10px 16px;
   color: var(--accent-t);
@@ -79,16 +96,21 @@ nav a {
   opacity: 0.8;
   font-weight: 600;
 }
+
 nav a.on {
   background: var(--bg);
   color: var(--text);
   opacity: 1;
 }
+
 main {
   max-width: 860px;
   margin: 0 auto;
   padding: 20px 16px 40px;
 }
+
+/* ---------- Cartões ---------- */
+
 .card {
   background: var(--card);
   border: 1px solid var(--line);
@@ -96,33 +118,40 @@ main {
   padding: 18px;
   margin-bottom: 18px;
 }
+
 h2 {
   margin: 0 0 12px;
   font-size: 1.15rem;
 }
+
 h3 {
   margin: 18px 0 6px;
   font-size: 1rem;
 }
+
+/* ---------- Formulários ---------- */
+
 .grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 12px;
 }
-@media (max-width: 560px) {
-  .grid {
-    grid-template-columns: 1fr;
-  }
+
+.grid > div {
+  min-width: 0;
 }
+
 label {
   display: block;
   font-size: 0.85rem;
   color: var(--muted);
   margin-bottom: 4px;
 }
+
 input,
 select {
   width: 100%;
+  min-width: 0;
   padding: 10px;
   border: 1px solid var(--line);
   border-radius: 8px;
@@ -130,6 +159,19 @@ select {
   color: var(--text);
   font: inherit;
 }
+
+textarea {
+  width: 100%;
+  min-height: 90px;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  resize: vertical;
+}
+
 button {
   font: inherit;
   cursor: pointer;
@@ -140,26 +182,38 @@ button {
   color: var(--accent-t);
   font-weight: 600;
 }
+
 button.ghost {
   background: transparent;
   color: var(--danger);
   padding: 6px 10px;
   border: 1px solid var(--line);
 }
+
+button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
 .msg {
   margin-top: 10px;
   font-size: 0.9rem;
   min-height: 1.2em;
 }
+
 .err {
   color: var(--danger);
 }
+
+/* ---------- Dashboard ---------- */
+
 .stats {
   display: flex;
   gap: 10px;
   flex-wrap: wrap;
   margin-bottom: 14px;
 }
+
 .stat {
   background: var(--chip);
   border-radius: 12px;
@@ -167,6 +221,7 @@ button.ghost {
   min-width: 130px;
   min-height: 100px;
   font-size: 1rem;
+
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -176,27 +231,35 @@ button.ghost {
   font-size: 1.6rem;
   display: block;
 }
+
 .tools {
   display: flex;
   gap: 10px;
   margin-bottom: 12px;
   flex-wrap: wrap;
 }
+
 .tools input {
   flex: 1;
   min-width: 160px;
 }
+
 .tools select {
   width: auto;
 }
+
+/* ---------- Tabelas ---------- */
+
 .tw {
   overflow-x: auto;
 }
+
 table {
   width: 100%;
   border-collapse: collapse;
   font-size: 0.95rem;
 }
+
 th,
 td {
   text-align: left;
@@ -204,51 +267,55 @@ td {
   border-bottom: 1px solid var(--line);
   white-space: nowrap;
 }
+
 th {
   color: var(--muted);
   font-weight: 600;
   font-size: 0.8rem;
   text-transform: uppercase;
 }
+
 .empty {
   color: var(--muted);
   text-align: center;
   padding: 22px 0;
 }
+
+/* ---------- Informações ---------- */
+
 ul {
   padding-left: 20px;
   margin: 6px 0;
 }
+
 .two {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 14px;
 }
-@media (max-width: 640px) {
-  .two {
-    grid-template-columns: 1fr;
-  }
-}
+
 .note {
   background: var(--chip);
   border-radius: 10px;
   padding: 12px 14px;
   font-size: 0.92rem;
 }
-.hide {
-  display: none;
-}
+
+/* ---------- Usuário ---------- */
+
 .sub {
   font-weight: 400;
   font-size: 0.6em;
   opacity: 0.85;
 }
+
 .top {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
   gap: 12px;
 }
+
 .userbox {
   display: flex;
   align-items: center;
@@ -256,11 +323,15 @@ ul {
   font-size: 0.9rem;
   margin-top: 4px;
 }
+
 .userbox button {
   padding: 6px 12px;
   background: var(--accent-t);
   color: var(--accent);
 }
+
+/* ---------- Autenticação ---------- */
+
 .auth-shell {
   max-width: 440px;
   margin: 8px auto 0;
@@ -270,18 +341,22 @@ ul {
   overflow: hidden;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
 }
+
 .auth-panel {
   padding: 34px 30px;
 }
+
 .auth-panel h2 {
   font-size: 1.4rem;
   margin: 0 0 4px;
 }
+
 .auth-sub {
   margin: 0 0 18px;
   color: var(--muted);
   font-size: 0.93rem;
 }
+
 .tabs {
   display: flex;
   gap: 4px;
@@ -290,6 +365,7 @@ ul {
   border-radius: 10px;
   margin-bottom: 18px;
 }
+
 .tab {
   flex: 1;
   background: transparent;
@@ -297,22 +373,27 @@ ul {
   border: 0;
   padding: 8px 10px;
 }
+
 .tab.on {
   background: var(--card);
   color: var(--text);
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
 }
+
 .field {
   margin-bottom: 14px;
 }
+
 .field label {
   font-weight: 600;
   color: var(--text);
   font-size: 0.85rem;
 }
+
 .inp {
   position: relative;
 }
+
 .inp svg {
   position: absolute;
   left: 12px;
@@ -321,14 +402,17 @@ ul {
   color: var(--muted);
   pointer-events: none;
 }
+
 .inp input {
   padding: 12px 12px 12px 40px;
 }
+
 .inp input:focus {
   outline: 2px solid var(--accent);
   outline-offset: 1px;
   border-color: transparent;
 }
+
 .eye {
   position: absolute;
   right: 6px;
@@ -339,15 +423,20 @@ ul {
   padding: 6px 8px;
   font-size: 0.8rem;
 }
+
 #senha {
   padding-right: 84px;
 }
+
 .dica {
   display: block;
   margin-top: 5px;
   color: var(--muted);
   font-size: 0.78rem;
 }
+
+/* ---------- Indicador de força da senha ---------- */
+
 .bar {
   height: 6px;
   background: var(--line);
@@ -355,46 +444,51 @@ ul {
   overflow: hidden;
   margin-top: 8px;
 }
+
 .bar i {
   display: block;
   height: 100%;
   width: 0;
+
   transition:
     width 0.2s,
     background 0.2s;
 }
+
 .bar i.n1 {
   width: 25%;
   background: #c0392b;
 }
+
 .bar i.n2 {
   width: 50%;
   background: #d68910;
 }
+
 .bar i.n3 {
   width: 75%;
   background: #7aa43a;
 }
+
 .bar i.n4 {
   width: 100%;
   background: #3f9b3a;
 }
+
 .btn-full {
   width: 100%;
   padding: 12px;
   font-size: 1rem;
   margin-top: 4px;
 }
-button:disabled {
-  opacity: 0.6;
-  cursor: default;
-}
+
 .auth-foot {
   text-align: center;
   margin: 16px 0 0;
   font-size: 0.9rem;
   color: var(--muted);
 }
+
 .linklike {
   background: none;
   border: 0;
@@ -403,12 +497,375 @@ button:disabled {
   font-weight: 600;
   text-decoration: underline;
 }
+
+/* ---------- Saúde Animal ---------- */
+
+.saude-sub {
+  color: var(--muted);
+  margin-bottom: 20px;
+}
+
+.saude-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.saude-card {
+  background: var(--chip);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 24px;
+  min-height: 130px;
+  text-align: left;
+  transition: 0.2s;
+}
+
+.saude-card h3 {
+  margin: 0 0 8px;
+  font-size: 1.1rem;
+}
+
+.saude-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 400;
+}
+
+.saude-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-3px);
+}
+
+.historico {
+  grid-column: 1 / -1;
+}
+
+/* ---------- Situações sanitárias ---------- */
+
+.situacao {
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.observacao {
+  background: #fff3cd;
+  color: #856404;
+}
+
+.tratamento {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+.recuperado {
+  background: #e8efdf;
+  color: #3f6b3a;
+}
+
+.carencia {
+  background: #ffedd5;
+  color: #9a3412;
+}
+
+/* ---------- Histórico individual de saúde ---------- */
+
+#hist-dados p {
+  margin: 6px 0;
+  color: var(--muted);
+}
+
+#hist-stats {
+  margin-top: 20px;
+}
+
+#hist-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.hist-registro {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-left: 5px solid var(--accent);
+  border-radius: 10px;
+  padding: 18px;
+}
+
+.hist-cabecalho {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.hist-categoria {
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.hist-data {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.hist-registro h3 {
+  margin: 12px 0;
+  font-size: 1.1rem;
+}
+
+.hist-registro details {
+  margin-top: 10px;
+}
+
+.hist-registro summary {
+  color: var(--text);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.hist-registro details p {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  margin: 8px 0;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.hist-vacina {
+  border-left-color: #3f6b3a;
+}
+
+.hist-doenca {
+  border-left-color: #a63a2b;
+}
+
+.hist-medicamento {
+  border-left-color: #2563eb;
+}
+
+.hist-consulta {
+  border-left-color: #9333ea;
+}
+
+/* ==========================================================
+                   RELATÓRIOS E GRÁFICOS
+   ========================================================== */
+
+.rel-titulo {
+  font-size: 1.5rem;
+  margin-bottom: 6px;
+}
+
+.rel-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+/* ---------- Indicadores numéricos ---------- */
+
+.rel-indicadores {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 26px;
+}
+
+.rel-indicador {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--accent);
+  border-radius: 12px;
+  padding: 20px;
+  min-height: 140px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+
+.rel-indicador:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.06);
+}
+
+.rel-indicador span {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.rel-indicador strong {
+  display: block;
+  font-size: 2.2rem;
+  line-height: 1.3;
+  color: var(--accent);
+  margin: 8px 0;
+}
+
+.rel-indicador small {
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+/* ---------- Seções dos relatórios ---------- */
+
+.rel-secao {
+  font-size: 1.2rem;
+  margin: 26px 0 14px;
+}
+
+/* ---------- Organização dos gráficos ---------- */
+
+.rel-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.grafico-card {
+  min-width: 0;
+  margin-bottom: 0;
+  padding: 20px;
+}
+
+.grafico-card h3 {
+  margin: 0 0 6px;
+  font-size: 1.05rem;
+}
+
+.grafico-card p {
+  color: var(--muted);
+  font-size: 0.85rem;
+  margin: 0 0 18px;
+}
+
+.grafico-largo {
+  grid-column: 1 / -1;
+}
+
+/* ---------- Área de renderização ---------- */
+
+.grafico-area {
+  position: relative;
+  width: 100%;
+  height: 270px;
+  min-width: 0;
+}
+
+.grafico-evolucao {
+  height: 310px;
+}
+
+.grafico-area canvas {
+  max-width: 100%;
+}
+
+/* ---------- Responsividade ---------- */
+
 @media (max-width: 680px) {
   .auth-panel {
     padding: 24px 20px;
   }
-}
-.hide {
-  display: none;
+
+  .rel-indicadores {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .rel-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .grafico-area {
+    height: 250px;
+  }
+
+  .grafico-evolucao {
+    height: 280px;
+  }
 }
 
+@media (max-width: 640px) {
+  .two {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .saude-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hist-registro {
+    padding: 14px;
+  }
+
+  .hist-cabecalho {
+    align-items: flex-start;
+  }
+
+  #hist-stats .stat {
+    flex: 1 1 120px;
+    min-width: 0;
+  }
+
+  nav a {
+    padding: 9px 12px;
+    font-size: 0.85rem;
+  }
+
+  .top {
+    flex-wrap: wrap;
+  }
+
+  .rel-indicador {
+    padding: 15px;
+    min-height: 125px;
+  }
+
+  .rel-indicador strong {
+    font-size: 1.8rem;
+  }
+
+  .grafico-card {
+    padding: 14px;
+  }
+
+  .rel-titulo {
+    font-size: 1.25rem;
+  }
+
+  .rel-acoes button {
+    width: 100%;
+  }
+}
+
+@media (max-width: 360px) {
+  .rel-indicadores {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Ocultação de elementos ---------- */
+
+.hide {
+  display: none !important;
+}
