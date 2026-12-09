@@ -1,16 +1,31 @@
 package db;
+import com.zaxxer.hikari.HikariConfig;
+import com.zaxxer.hikari.HikariDataSource;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.sql.Connection;
-import java.sql.DriverManager;
 import java.sql.SQLException;
 
 public class Conexao {
 
+ private static HikariDataSource pool;
+
     public static Connection conectar() throws SQLException {
-        String url = pegarUrlDoBanco();
-        return DriverManager.getConnection(url);
+        return getPool().getConnection();
+    }
+
+    private static synchronized HikariDataSource getPool() {
+        if (pool == null) {
+            HikariConfig config = new HikariConfig();
+            config.setJdbcUrl(pegarUrlDoBanco());
+            config.setMaximumPoolSize(5);
+            config.setMinimumIdle(1);
+            config.setConnectionTimeout(15000);
+            config.setMaxLifetime(600000);
+            pool = new HikariDataSource(config);
+        }
+        return pool;
     }
 
     private static String pegarUrlDoBanco() {
